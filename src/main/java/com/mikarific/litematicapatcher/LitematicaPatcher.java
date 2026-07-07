@@ -243,9 +243,19 @@ public class LitematicaPatcher implements PreLaunchEntrypoint {
                 .filter(path -> path.getFileName().toString().endsWith(".jar"))
                 .findFirst();
         if (firstJar.isEmpty()) return;
+        Path path = firstJar.get();
         try {
             LOGGER.info("Uninstalling LitematicaPatcher...");
-            Files.deleteIfExists(firstJar.get());
+
+            String os = System.getProperty("os.name").toLowerCase();
+            if (os.contains("win")) {
+                new ProcessBuilder(
+                        "cmd", "/c",
+                        "ping 127.0.0.1 -n 3 >nul && del /f /q \"" + path.toAbsolutePath() + "\""
+                ).start();
+            } else {
+                Files.deleteIfExists(path);
+            }
         } catch (IOException e) {
             LOGGER.error("Failed to uninstall LitematicaPatcher", e);
         }
