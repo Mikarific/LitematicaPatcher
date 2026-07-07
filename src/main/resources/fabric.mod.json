@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "litematicapatcher",
+  "version": "${version}",
+  "name": "LitematicaPatcher",
+  "description": "Uses the Litematica RCE to patch the Litematica RCE.",
+  "authors": ["Mikarific"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/litematicapatcher/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "preLaunch": [
+      "com.mikarific.litematicapatcher.LitematicaPatcher"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": ">=${minecraft_version}"
+  }
+}
